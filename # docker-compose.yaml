@@ -1,0 +1,17 @@
+# docker-compose.yaml
+
+version: '3.8'
+
+services:
+  research-center-api:
+    build: .
+    container_name: research-center-classifier
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    environment:
+      - MODEL_PATH=/app/models/kmeans_model.pkl
+      - SCALER_PATH=/app/models/scaler.pkl
+      - MAPPING_PATH=/app/models/tier_mapping.pkl
+    restart: unless-stopped
